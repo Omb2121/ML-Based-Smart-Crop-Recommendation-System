@@ -44,7 +44,8 @@ Open the local URL printed by Streamlit (usually http://localhost:8501). The app
 1. Open `Smart_Crop_Dashboard_Colab.ipynb` in Google Colab.
 2. Run notebook cells in order.
 3. Upload the dataset when prompted if the notebook requests it.
-4. Open the Streamlit dashboard embedded in the notebook.
+4. When prompted, upload `Crop_recommendation.csv`.
+5. Open the Streamlit dashboard embedded in the notebook.
 
 ## Dataset format
 
