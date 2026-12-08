@@ -1,6 +1,5 @@
 from pathlib import Path
 from io import BytesIO
-import lzma
 
 import matplotlib.pyplot as plt
 import numpy as np
@@ -137,22 +136,14 @@ try:
         csv_bytes = uploaded_csv.getvalue()
         source_name = uploaded_csv.name
     else:
-        project_dir = Path(__file__).parent
-        data_path = project_dir / "Crop_recommendation.csv"
-        compressed_path = project_dir / "Crop_recommendation.csv.xz"
-
-        if data_path.exists():
-            csv_bytes = data_path.read_bytes()
-            source_name = data_path.name
-        elif compressed_path.exists():
-            csv_bytes = lzma.decompress(compressed_path.read_bytes())
-            source_name = compressed_path.name + " (decompressed)"
-        else:
+        data_path = Path(__file__).with_name("Crop_recommendation.csv")
+        if not data_path.exists():
             st.error(
-                "Crop_recommendation.csv or Crop_recommendation.csv.xz was not found. "
-                "Upload your CSV using the sidebar."
+                "Crop_recommendation.csv was not found. Upload your CSV using the sidebar."
             )
             st.stop()
+        csv_bytes = data_path.read_bytes()
+        source_name = data_path.name
 
     (
         df,
